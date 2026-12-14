@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "note": "响应缺失（HAR 里 status=0 或没有 response）→ 之后的 jar 状态不可知",
+  "entries": [
+    {
+      "method": "GET",
+      "url": "https://app.example.com/",
+      "startedAt": "2026-03-01T08:00:00Z",
+      "headers": { "sec-fetch-site": "same-origin" },
+      "response": null
+    },
+    {
+      "method": "GET",
+      "url": "https://app.example.com/me",
+      "startedAt": "2026-03-01T08:00:05Z",
+      "headers": { "sec-fetch-site": "same-origin" },
+      "response": { "status": 200, "headers": { "set-cookie": "sid=1; Path=/; Secure" } }
+    }
+  ]
+}

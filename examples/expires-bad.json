@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "note": "Expires 无法解析 / Max-Age 不是整数 → 属性被忽略，cookie 悄悄变成会话 cookie",
+  "entries": [
+    {
+      "method": "GET",
+      "url": "https://app.example.com/",
+      "startedAt": "2026-03-01T08:00:00Z",
+      "headers": { "sec-fetch-site": "same-origin" },
+      "response": { "status": 200, "headers": { "set-cookie": "s=1; Expires=0; Path=/" } }
+    },
+    {
+      "method": "GET",
+      "url": "https://app.example.com/",
+      "startedAt": "2026-03-01T08:00:05Z",
+      "headers": { "sec-fetch-site": "same-origin" },
+      "response": { "status": 200, "headers": { "set-cookie": "t=2; Max-Age=abc; Path=/" } }
+    }
+  ]
+}

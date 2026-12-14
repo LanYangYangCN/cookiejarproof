@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "note": "子域 cookie 被父域 cookie 完全遮蔽（结构性结论，不靠抽样）；host-only 被 Domain 原地升级",
+  "entries": [
+    {
+      "method": "GET",
+      "url": "https://app.example.com/",
+      "startedAt": "2026-03-01T09:00:00Z",
+      "headers": { "sec-fetch-site": "same-origin" },
+      "response": { "status": 200, "headers": { "set-cookie": "sid=parent; Domain=example.com; Path=/; Secure; SameSite=Lax" } }
+    },
+    {
+      "method": "GET",
+      "url": "https://app.example.com/",
+      "startedAt": "2026-03-01T09:00:05Z",
+      "headers": { "sec-fetch-site": "same-origin" },
+      "response": { "status": 200, "headers": { "set-cookie": "sid=child; Path=/; Secure; SameSite=Lax" } }
+    },
+    {
+      "method": "GET",
+      "url": "https://app.example.com/app",
+      "startedAt": "2026-03-01T09:00:10Z",
+      "headers": { "sec-fetch-site": "same-origin" },
+      "response": { "status": 200, "headers": {} }
+    },
+    {
+      "method": "GET",
+      "url": "https://example.com/",
+      "startedAt": "2026-03-01T09:00:15Z",
+      "headers": { "sec-fetch-site": "same-origin" },
+      "response": { "status": 200, "headers": { "set-cookie": "pref=1; Path=/; Secure" } }
+    },
+    {
+      "method": "GET",
+      "url": "https://example.com/",
+      "startedAt": "2026-03-01T09:00:20Z",
+      "headers": { "sec-fetch-site": "same-origin" },
+      "response": { "status": 200, "headers": { "set-cookie": "pref=2; Domain=example.com; Path=/; Secure" } }
+    }
+  ]
+}

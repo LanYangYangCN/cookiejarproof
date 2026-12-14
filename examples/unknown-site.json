@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "note": "录制里没有任何站点上下文 —— 跨站判定必须弃权，不许猜成同站",
+  "entries": [
+    {
+      "method": "GET",
+      "url": "https://app.example.com/",
+      "startedAt": "2026-03-01T08:00:00Z",
+      "headers": {},
+      "response": { "status": 200, "headers": { "set-cookie": "sid=1; Path=/; Secure; SameSite=Lax" } }
+    },
+    {
+      "method": "GET",
+      "url": "https://app.example.com/me",
+      "startedAt": "2026-03-01T08:00:05Z",
+      "headers": {},
+      "response": { "status": 200, "headers": {} }
+    }
+  ]
+}

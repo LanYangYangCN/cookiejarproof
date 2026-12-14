@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "note": "Max-Age 是相对时间，但录制里既没有 startedAt 也没有 Date 响应头",
+  "entries": [
+    {
+      "method": "GET",
+      "url": "https://app.example.com/",
+      "headers": { "sec-fetch-site": "same-origin" },
+      "response": { "status": 200, "headers": { "set-cookie": "s=1; Path=/; Max-Age=3600" } }
+    },
+    {
+      "method": "GET",
+      "url": "https://app.example.com/me",
+      "headers": { "sec-fetch-site": "same-origin" },
+      "response": { "status": 200, "headers": {} }
+    }
+  ]
+}

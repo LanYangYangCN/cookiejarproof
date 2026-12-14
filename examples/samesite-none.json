@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "note": "SameSite=None 没有 Secure —— Chrome 80 起整条拒收，且不会有任何报错",
+  "entries": [
+    {
+      "method": "GET",
+      "url": "https://app.example.com/",
+      "startedAt": "2026-03-01T08:00:00Z",
+      "headers": { "sec-fetch-site": "same-origin" },
+      "response": { "status": 200, "headers": { "set-cookie": "s=1; SameSite=None; Path=/" } }
+    },
+    {
+      "method": "GET",
+      "url": "https://app.example.com/",
+      "startedAt": "2026-03-01T08:00:05Z",
+      "headers": { "sec-fetch-site": "same-origin" },
+      "response": { "status": 200, "headers": {} }
+    }
+  ]
+}

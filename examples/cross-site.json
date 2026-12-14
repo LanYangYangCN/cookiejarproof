@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "note": "跨站 POST：SameSite=Lax 与 Strict 都会被拦（有 sec-fetch-site 作为证据）",
+  "entries": [
+    {
+      "method": "GET",
+      "url": "https://app.example.com/",
+      "startedAt": "2026-03-01T08:00:00Z",
+      "headers": { "sec-fetch-site": "same-origin" },
+      "response": {
+        "status": 200,
+        "headers": [
+          ["set-cookie", "sid=1; Path=/; Secure; SameSite=Lax"],
+          ["set-cookie", "s2=1; Path=/; Secure; SameSite=Strict"]
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "url": "https://app.example.com/api/pay",
+      "startedAt": "2026-03-01T08:00:05Z",
+      "headers": { "sec-fetch-site": "cross-site" },
+      "response": { "status": 403, "headers": {} }
+    }
+  ]
+}

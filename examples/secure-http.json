@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "note": "http 上写 Secure 被拒；https 上种的 Secure cookie 不会发到 http",
+  "entries": [
+    {
+      "method": "GET",
+      "url": "http://app.example.com/",
+      "startedAt": "2026-03-01T08:00:00Z",
+      "headers": { "sec-fetch-site": "same-origin" },
+      "response": { "status": 200, "headers": { "set-cookie": "s=1; Secure; Path=/" } }
+    },
+    {
+      "method": "GET",
+      "url": "https://app.example.com/",
+      "startedAt": "2026-03-01T08:00:05Z",
+      "headers": { "sec-fetch-site": "same-origin" },
+      "response": { "status": 200, "headers": { "set-cookie": "t=2; Secure; Path=/" } }
+    },
+    {
+      "method": "GET",
+      "url": "http://app.example.com/",
+      "startedAt": "2026-03-01T08:00:10Z",
+      "headers": { "sec-fetch-site": "same-origin" },
+      "response": { "status": 200, "headers": {} }
+    }
+  ]
+}
